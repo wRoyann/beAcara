@@ -1,11 +1,27 @@
 import express from "express";
 import router from "./routes/api";
-const app = express();
+import bodyParser from "body-parser";
+import connectToDatabase from "./utils/database";
 
-const PORT = 3000;
+async function init() {
+    try {
+        const result = await connectToDatabase();
+        console.log("databse status: ", result);
 
-app.use("/api", router);
+        const app = express();
+        const PORT = 3000;
 
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-});
+        app.use(bodyParser.json());
+        // app.use(bodyParser.urlencoded({ extended: true }));
+
+        app.use("/api", router);
+
+        app.listen(PORT, () => {
+            console.log(`Server is running on http://localhost:${PORT}`);
+        });
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+init();
