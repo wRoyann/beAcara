@@ -55,6 +55,11 @@ export default {
         }
     },
     async login(req: Request, res: Response) {
+        /**
+         #swagger.requestBody = {
+            required: true,
+            schema: {$ref: "#/components/schemas/LoginRequest"}
+         */
         try {
             const { indetifier, password } = req.body as TLogin;
 
@@ -89,6 +94,11 @@ export default {
         }
     },
     async me(req: IReqUser, res: Response) {
+        /**
+         #swagger.security = [{
+            "bearerAuth": []
+         }]
+         */
         try {
             const userId = req.user?.id;
             const result = await UserModel.findById(userId);
