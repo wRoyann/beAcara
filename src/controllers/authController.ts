@@ -30,6 +30,9 @@ const registerValidationSchema = Yup.object({
 
 export default {
     async register(req: Request, res: Response) {
+        /**
+         #swagger.tags = ['Auth']
+         */
         const { fullName, userName, email, password, confirmPassword } = req.body as TRegister;
 
         try {
@@ -47,7 +50,6 @@ export default {
                 email,
                 password,
             });
-
             res.status(200).json({ message: "Registration successful", data: result });
         } catch (error) {
             const err = error as unknown as Error;
@@ -56,6 +58,7 @@ export default {
     },
     async login(req: Request, res: Response) {
         /**
+         #swagger.tags = ['Auth']
          #swagger.requestBody = {
             required: true,
             schema: {$ref: "#/components/schemas/LoginRequest"}
@@ -95,6 +98,7 @@ export default {
     },
     async me(req: IReqUser, res: Response) {
         /**
+         #swagger.tags = ['Auth']
          #swagger.security = [{
             "bearerAuth": []
          }]

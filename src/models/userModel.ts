@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 import { encrypt } from "../utils/encryption";
+import { renderMailHTML, sendEmail } from "../utils/mail/mail";
+import { CLIENTHOST, EMAILSMTPUSER } from "../utils/env";
 
 export interface IUser {
     fullName: string;
@@ -10,6 +12,7 @@ export interface IUser {
     profilePicture: string;
     isActive: boolean;
     activationCode: string;
+    createdAt?: string;
 }
 
 const userSchema = new mongoose.Schema<IUser>(
@@ -61,10 +64,32 @@ userSchema.pre("save", function (next) {
     next();
 });
 
+userSchema.post("save", async function (doc, next) {
+    const user = doc;
+
+    const contentMail = await renderMailHTML("registration-success.ejs", {
+        userName: user.userName,
+        fullName: user.fullName,
+        email: user.email,
+        createdAt: user.createdAt,
+        activationLink: `${CLIENTHOST}/auth/activation?code=${user.activationCode}`,
+    });
+
+    await sendEmail({
+        from: EMAILSMTPUSER,
+        to: user.email,
+        subject: "Activasi akun anda",
+        html: contentMail,
+    });
+
+    next();
+});
+
 userSchema.methods.toJSON = function () {
     const user = this.toObject();
     delete user.password;
     return user;
 };
+
 const UserModel = mongoose.model("User", userSchema);
 export default UserModel;

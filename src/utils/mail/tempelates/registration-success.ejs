@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Selamat Datang di Acara</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 24px;
+                background: #eef7ff;
+                color: #36566f;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 600px;
+                margin: 0 auto;
+                background: #ffffff;
+                border: 1px solid #d7eafa;
+                border-radius: 12px;
+                overflow: hidden;
+            }
+
+            .header {
+                padding: 28px 24px;
+                background: #dff2ff;
+                border-bottom: 1px solid #c9e6f8;
+                text-align: center;
+            }
+
+            .header h1 {
+                margin: 0;
+                color: #2f789f;
+                font-size: 26px;
+            }
+
+            .content {
+                padding: 32px;
+                line-height: 1.6;
+            }
+
+            .content p {
+                margin: 0 0 16px;
+            }
+
+            .content ul {
+                margin: 20px 0;
+                padding: 16px 16px 16px 36px;
+                background: #f3faff;
+                border-left: 3px solid #91cdf0;
+                border-radius: 6px;
+            }
+
+            .content li {
+                margin-bottom: 8px;
+            }
+
+            .content li:last-child {
+                margin-bottom: 0;
+            }
+
+            .button {
+                display: inline-block;
+                margin: 8px 0 16px;
+                padding: 12px 22px;
+                background: #55a8d8;
+                color: #ffffff;
+                text-decoration: none;
+                border-radius: 6px;
+                font-weight: bold;
+            }
+
+            .footer {
+                padding: 18px 24px;
+                background: #eff8ff;
+                border-top: 1px solid #d7eafa;
+                text-align: center;
+                color: #66879c;
+                font-size: 12px;
+            }
+
+            .footer p {
+                margin: 0;
+            }
+
+            @media only screen and (max-width: 600px) {
+                body {
+                    padding: 12px;
+                }
+
+                .container {
+                    border-radius: 8px;
+                }
+
+                .header {
+                    padding: 22px 16px;
+                }
+
+                .header h1 {
+                    font-size: 22px;
+                }
+
+                .content {
+                    padding: 24px 18px;
+                }
+
+                .button {
+                    width: calc(100% - 44px);
+                    box-sizing: border-box;
+                    text-align: center;
+                }
+
+                .footer {
+                    padding: 16px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>Selamat Datang!</h1>
+            </div>
+            <div class="content">
+                <p>Halo <%= userName %>,</p>
+                <p>Terima kasih telah mendaftar di Acara. Berikut informasi akun Anda:</p>
+                <ul>
+                    <li><strong>Nama:</strong> <%= fullName %></li>
+                    <li><strong>Email:</strong> <%= email %></li>
+                    <li><strong>Tanggal Pendaftaran:</strong> <%= createdAt %></li>
+                </ul>
+                <p>Untuk memulai, silakan aktifkan akun Anda:</p>
+                <a href="<%= activationLink %>" class="button">Aktifkan Akun</a>
+                <p>Jika Anda memiliki pertanyaan, jangan ragu untuk menghubungi kami.</p>
+                <p>Salam hangat,<br />Tim Acara</p>
+            </div>
+            <div class="footer">
+                <p>&copy; 2026 Acara Event Management System. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </body>
+</html>
