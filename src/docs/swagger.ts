@@ -2,11 +2,12 @@ import swaggerAutogen from "swagger-autogen";
 
 const outputFile = "./swagger.json";
 const endpointsFiles = ["../routes/api.ts"];
+
 const doc = {
     info: {
+        title: "beAcara API",
+        description: "API documentation for beAcara",
         version: "1.0.0",
-        title: "Documentation API",
-        description: "Documentation API for beAcara",
     },
     servers: [
         {
@@ -15,7 +16,7 @@ const doc = {
         },
         {
             url: "https://beacara.vercel.app/api",
-            description: "Deploy Production server",
+            description: "Production server",
         },
     ],
     components: {
@@ -28,8 +29,48 @@ const doc = {
         },
         schemas: {
             LoginRequest: {
-                identifier: "royan",
-                password: "12345678",
+                type: "object",
+                required: ["identifier", "password"],
+                properties: {
+                    identifier: {
+                        type: "string",
+                        example: "royan",
+                    },
+                    password: {
+                        type: "string",
+                        format: "password",
+                        example: "12345678",
+                    },
+                },
+            },
+            RegisterRequest: {
+                type: "object",
+                required: ["name", "identifier", "password"],
+                properties: {
+                    name: {
+                        type: "string",
+                        example: "Royan",
+                    },
+                    identifier: {
+                        type: "string",
+                        example: "royan",
+                    },
+                    password: {
+                        type: "string",
+                        format: "password",
+                        example: "12345678",
+                    },
+                },
+            },
+            ActivationRequest: {
+                type: "object",
+                required: ["code"],
+                properties: {
+                    code: {
+                        type: "string",
+                        example: "absajsaowdfnwoq21ewq",
+                    },
+                },
             },
         },
     },
