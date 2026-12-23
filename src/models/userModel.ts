@@ -34,6 +34,7 @@ const userSchema = new mongoose.Schema<IUser>(
         password: {
             type: String,
             required: true,
+            minlength: 8,
         },
         role: {
             type: String,

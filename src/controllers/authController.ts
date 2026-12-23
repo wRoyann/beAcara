@@ -22,7 +22,19 @@ const registerValidationSchema = Yup.object({
     fullName: Yup.string().required(),
     userName: Yup.string().required(),
     email: Yup.string().email().required(),
-    password: Yup.string().min(8).required(),
+    password: Yup.string()
+        .min(8, "Password must be at least 8 character")
+        .test("at-least-one-uppercase-letter", "Contains as least one uppercase leter", (value) => {
+            if (!value) return false;
+            const regex = /^(?=.*[A-Z])/;
+            return regex.test(value);
+        })
+        .test("at-least-one-number", "Contains as least one uppercase leter", (value) => {
+            if (!value) return false;
+            const regex = /^(?=.*\d)/;
+            return regex.test(value);
+        })
+        .required(),
     confirmPassword: Yup.string()
         .required()
         .oneOf([Yup.ref("password"), ""], "Passwords must match"),
