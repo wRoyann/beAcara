@@ -134,7 +134,7 @@ export default {
          schema: {$ref: '#/components/schemas/ActivationRequest'}]
          */
         try {
-            const { code } = req.body as { code: string };
+            const { code } = req.query as { code: string };
             const user = await UserModel.findOneAndUpdate(
                 {
                     activationCode: code,
@@ -146,6 +146,16 @@ export default {
                     new: true,
                 },
             );
+
+            console.log(code);
+
+            if (!user) {
+                return res.status(404).json({
+                    message: "Invalid or already used activation code",
+                    data: null,
+                });
+            }
+
             res.status(200).json({
                 message: "user successfully actived!",
                 data: user,

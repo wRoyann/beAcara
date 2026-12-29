@@ -90,6 +90,7 @@ userSchema.post("save", async function (doc, next) {
 userSchema.methods.toJSON = function () {
     const user = this.toObject();
     delete user.password;
+    delete user.activationCode;
     return user;
 };
 
