@@ -134,7 +134,7 @@ export default {
          schema: {$ref: '#/components/schemas/ActivationRequest'}]
          */
         try {
-            const { code } = req.query as { code: string };
+            const { code } = req.body as { code: string };
             const user = await UserModel.findOneAndUpdate(
                 {
                     activationCode: code,
